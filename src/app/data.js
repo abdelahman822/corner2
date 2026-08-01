@@ -1,0 +1,23 @@
+const CORNER_DATA = {
+  LEAGUES: {
+    'الدوري الإنجليزي': ['أرسنال','أستون فيلا','بورنموث','برينتفورد','برايتون','تشيلسي','كوفنتري سيتي','كريستال بالاس','إيفرتون','فولهام','هال سيتي','إبسويتش تاون','ليدز يونايتد','ليفربول','مانشستر سيتي','مانشستر يونايتد','نيوكاسل يونايتد','نوتنغهام فورست','سندرلاند','توتنهام هوتسبير'],
+    'الدوري الإسباني': ['ريال مدريد','برشلونة','أتلتيكو مدريد','أتلتيك بيلباو','فياريال','ريال بيتيس','ريال سوسيداد','إشبيلية','فالنسيا','سيلتا فيغو','رايو فاليكانو','أوساسونا','خيتافي','ألافيس','إسبانيول','إلتشي','ليفانتي','راسينغ سانتاندير','ديبورتيفو لاكورونيا','مالقة'],
+    'الدوري الإيطالي': ['إنتر ميلان','نابولي','ميلان','يوفنتوس','أتالانتا','روما','لاتسيو','بولونيا','فيورنتينا','تورينو','أودينيزي','جنوى','كالياري','كومو','بارما','فيرونا','فينيسيا','فروزينوني','مونزا','بيزا'],
+    'الدوري الألماني': ['بايرن ميونخ','باير ليفركوزن','بوروسيا دورتموند','آر بي لايبزيغ','في بي شتوتغارت','اتحاد برلين','فيردر بريمن','آينتراخت فرانكفورت','فرايبورغ','ماينتس 05','بوروسيا مونشنغلادباخ','أوغسبورغ','هوفنهايم','كولن','هامبورغ','شالكه 04','إلفرسبيرغ','بادربورن'],
+    'الدوري الفرنسي': ['باريس سان جيرمان','مارسيليا','موناكو','ليل','ليون','نيس','لانس','رين','ستراسبورغ','تولوز','ريمس','أنجيه','أوكسير','بريست','لوهافر','لوريان','تروا','لومان']
+  },
+  CARD_BACKGROUNDS: [
+    { id: 'night', label: 'سماء الاستاد', css: 'linear-gradient(160deg,#0b2a1c,#04120b 70%)' },
+    { id: 'grass', label: 'العشب', css: 'linear-gradient(160deg,#1f7a45,#0c2f1a 75%)' },
+    { id: 'gold', label: 'العلم الذهوي', css: 'linear-gradient(160deg,#7a5a12,#1a1406 75%)' },
+    { id: 'derby', label: 'الديربي', css: 'linear-gradient(160deg,#3a1620,#150609 75%)' }
+  ],
+  TEAM_WIKI_MAP: {
+    'أرسنال': 'Arsenal_F.C.','أستون فيلا': 'Aston_Villa_F.C.','بورنموث': 'Bournemouth','برينتفورد': 'Brentford_F.C.','برايتون': 'Brighton_%26_Hove_Albion_F.C.','تشيلسي': 'Chelsea_F.C.','كوفنتري سيتي': 'Coventry_City_F.C.','كريستال بالاس': 'Crystal_Palace_F.C.','إيفرتون': 'Everton_F.C.','فولهام': 'Fulham_F.C.','هال سيتي': 'Hull_City_A.F.C.','إبسويتش تاون': 'Ipswich_Town_F.C.','ليدز يونايتد': 'Leeds_United_F.C.','ليفربول': 'Liverpool_F.C.','مانشستر سيتي': 'Manchester_City_F.C.','مانشستر يونايتد': 'Manchester_United_F.C.','نيوكاسل يونايتد': 'Newcastle_United_F.C.','نوتنغهام فورست': 'Nottingham_Forest_F.C.','سندرلاند': 'Sunderland_A.F.C.','توتنهام هوتسبير': 'Tottenham_Hotspur_F.C.',
+    'ريال مدريد': 'Real_Madrid_CF','برشلونة': 'FC_Barcelona','أتلتيكو مدريد': 'Atlético_de_Madrid','أتلتيك بيلباو': 'Athletic_Club','فياريال': 'Villarreal_CF','ريال بيتيس': 'Real_Betis','ريال سوسيداد': 'Real_Sociedad','إشبيلية': 'Sevilla_FC','فالنسيا': 'Valencia_CF','سيلتا فيغو': 'Celta_de_Vigo','رايو فاليكانو': 'Rayo_Vallecano_de_Madrid','أوساسونا': 'CA_Osasuna','خيتافي': 'Getafe_CF','ألافيس': 'Deportivo_Alavés','إسبانيول': 'RCD_Espanyol','إلتشي': 'Elche_CF','ليفانتي': 'Levante_UD','راسينغ سانتاندير': 'Racing_de_Santander','ديبورتيفو لاكورونيا': 'Deportivo_de_La_Coruña','مالقة': 'Málaga_CF',
+    'إنتر ميلان': 'Inter_Milan','نابولي': 'SSC_Napoli','ميلان': 'AC_Milan','يوفنتوس': 'Juventus_F.C.','أتالانتا': 'Atalanta_BC','روما': 'AS_Roma','لاتسيو': 'SS_Lazio','بولونيا': 'Bologna_F.C.','فيورنتينا': 'ACF_Fiorentina','تورينو': 'Torino_FC','أودينيزي': 'Udinese_Calcio','جنوى': 'Genoa_CFC','كالياري': 'Cagliari_Calcio','كومو': 'Como_1907','بارما': 'Parma_Calcio_1913','فيرونا': 'Hellas_Verona_F.C.','فينيسيا': 'Venezia_F.C.','فروزينوني': 'Frosinone_Calcio','مونزا': 'AC_Monza','بيزا': 'Pisa_S.C.',
+    'بايرن ميونخ': 'FC_Bayern_Munich','باير ليفركوزن': 'Bayer_04_Leverkusen','بوروسيا دورتموند': 'Borussia_Dortmund','آر بي لايبزيغ': 'RB_Leipzig','في بي شتوتغارت': 'VfB_Stuttgart','اتحاد برلين': '1._FC_Union_Berlin','فيردر بريمن': 'SV_Werder_Bremen','آينتراخت فرانكفورت': 'Eintracht_Frankfurt','فرايبورغ': 'SC_Freiburg','ماينتس 05': '1._FSV_Mainz_05','بوروسيا مونشنغلادباخ': 'Borussia_Mönchengladbach','أوغسبورغ': 'FC_Augsburg','هوفنهايم': 'TSG_1899_Hoffenheim','كولن': '1._FC_Koln','هامبورغ': 'Hamburger_SV','شالكه 04': 'FC_Schalke_04','إلفرسبيرغ': 'VfL_Osnabrück','بادربورن': 'SC_Paderborn_07',
+    'باريس سان جيرمان': 'Paris_Saint-Germain_F.C.','مارسيليا': 'Olympique_de_Marseille','موناكو': 'AS_Monaco','ليل': 'LOSC_Lille','ليون': 'Olympique_Lyonnais','نيس': 'OGC_Nice','لانس': 'RC_Lens','رين': 'Stade_Rennais_FC','ستراسبورغ': 'RC_Strasbourg','تولوز': 'Toulouse_FC','ريمس': 'Stade_de_Reims','أنجيه': 'Angers_SCO','أوكسير': 'AJ_Auxerre','بريست': 'Stade_Brestois_29','لوهافر': 'Le_Havre_AC','لوريان': 'FC_Lorient','تروا': 'ESTAC_Troyes','لومان': 'Le_Mans_FC'
+  }
+};
+window.CORNER_DATA = CORNER_DATA;
